@@ -64,13 +64,13 @@ A standalone Windows PowerShell 5.1 utility for Windows 11 Pro workgroup environ
 ```text
 
 PS C:\scripts> .\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "********"
-1\. Checking for IP list file: C:\scripts\voip-phone-ips.txt
+1. Checking for IP list file: C:\scripts\voip-phone-ips.txt
  Loaded 12 valid phone IP(s) from voip-phone-ips.txt.
 
-2\. Add additional phone IPs (type 'no' or leave blank and press Enter to start scan):
+2. Add additional phone IPs (type 'no' or leave blank and press Enter to start scan):
  Enter phone IP address (or 'no' to continue): no
 
-3\. Scanning 12 Target IP(s) for VoIP Phones...
+3. Scanning 12 Target IP(s) for VoIP Phones...
  [FOUND] 172.16.1.200 | N/A | Polycom | Model: SPIP_550 | Ext: N/A | SN: N/A
  [FOUND] 192.168.1.103 | N/A | Polycom | Model: VVX_311 | Ext: N/A | SN: N/A
  [FOUND] 172.16.100.131 | N/A | Polycom | Model: VVX_201 | Ext: N/A | SN: N/A
@@ -84,11 +84,11 @@ PS C:\scripts> .\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "********"
  [FOUND] 172.16.100.223 | SEP001F6C81328D | Cisco Enterprise | Model: CP-7961G | Ext: 823 | SN: FCH120891YL
  [FOUND] 172.16.100.162 | SEP00270DC48A76 | Cisco Enterprise | Model: CP-6941 | Ext: 826 | SN: PXN140517Y9
 
-\--- Scan Complete ---
+--- Scan Complete ---
 Total Phones Found: 12
 
 IPAddress      HostName        FirmwareType     ModelNumber  Extension FirmwareVersion                   SerialNumber WebServices
-\---------      --------        ------------     -----------  --------- ---------------                   ------------ -----------
+---------      --------        ------------     -----------  --------- ---------------                   ------------ -----------
 172.16.1.200   N/A             Polycom          SPIP_550     N/A       4.0.15.1009                       N/A          HTTP (80), H...
 192.168.1.103  N/A             Polycom          VVX_311      N/A       6.4.7.4477                        N/A          HTTPS (443)
 172.16.100.131 N/A             Polycom          VVX_201      N/A       6.4.7.4477                        N/A          HTTPS (443)
