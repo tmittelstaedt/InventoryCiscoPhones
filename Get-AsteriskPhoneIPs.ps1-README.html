@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get-AsteriskPhoneIPs.ps1 — Documentation</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background-color: #f9fbfd;
+        }
+        h1 {
+            color: #005a9e;
+            border-bottom: 2px solid #005a9e;
+            padding-bottom: 8px;
+        }
+        h2 {
+            color: #004578;
+            margin-top: 28px;
+        }
+        code {
+            background-color: #eef3f8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.92em;
+        }
+        pre {
+            background-color: #1e1e1e;
+            color: #dcdcdc;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.88em;
+            line-height: 1.45;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+            background-color: #fff;
+        }
+        th {
+            background-color: #005a9e;
+            color: #fff;
+            text-align: left;
+            padding: 9px 10px;
+            border: 1px solid #ccc;
+        }
+        td {
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+        }
+        tr:nth-child(even) {
+            background-color: #f4f7fa;
+        }
+        .note {
+            background-color: #e8f3fc;
+            border-left: 4px solid #005a9e;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Get-AsteriskPhoneIPs.ps1</h1>
+    <p>
+        A standalone Windows PowerShell 5.1 companion utility for Windows 11 Pro that connects via built-in OpenSSH
+        to a FreePBX / Asterisk server, queries both <code>chan_pjsip</code> and <code>chan_sip</code> for active
+        registered VoIP endpoints, filters out SIP trunks and offline peers, and writes discovered phone IPv4
+        addresses to the file <code>voip-phone-ips.txt</code>.
+    </p>
+
+    <h2>Requirements</h2>
+    <ul>
+        <li><strong>Operating System:</strong> Windows 11 Pro (workgroup or domain-joined)</li>
+        <li><strong>PowerShell Version:</strong> Windows PowerShell 5.1</li>
+        <li><strong>Windows Optional Feature:</strong> Built-in <strong>OpenSSH Client</strong> (<code>ssh.exe</code>, enabled by default on Windows 11)</li>
+        <li><strong>External PowerShell Modules:</strong> None</li>
+        <li><strong>Remote Server Access:</strong> SSH access (TCP port <code>22</code>) to a Debian/FreePBX Asterisk host and root credentials for <code>su</code> to run <code>/usr/sbin/asterisk -rx</code></li>
+    </ul>
+
+    <h2>How It Works</h2>
+    <ol>
+        <li><strong>Interactive SSH + <code>su</code> Session:</strong> Launches Windows native <code>ssh.exe -tt</code> in the foreground console so both your SSH password prompt and Linux <code>su</code> root password prompt appear interactively.</li>
+        <li><strong>Dual Channel Driver Query:</strong> Executes both <code>/usr/sbin/asterisk -rx "pjsip show contacts"</code> and <code>/usr/sbin/asterisk -rx "sip show peers"</code> in a single elevated session.</li>
+        <li><strong>Trunk &amp; Offline Filtering:</strong> Automatically skips FreePBX PJSIP trunk contacts (such as AORs ending in <code>P</code> or <code>sip:freepbx@...</code>), unavailable/unregistered endpoints (<code>UNKNOWN</code>), loopback addresses, and duplicate multi-line registrations.</li>
+        <li><strong>Outputs <code>voip-phone-ips.txt</code>:</strong> Saves the unique list of active phone IPv4 addresses to <code>voip-phone-ips.txt</code> in the script directory (ready for <code>Find-VoIPPhones-Workgroup.ps1</code>).</li>
+    </ol>
+
+    <h2>Parameters</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Required</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>-AsteriskHost</code></td>
+                <td>Yes</td>
+                <td>Hostname or IPv4 address of the FreePBX / Asterisk server (e.g., <code>://pdnit.com</code>).</td>
+            </tr>
+            <tr>
+                <td><code>-SshUser</code></td>
+                <td>Yes</td>
+                <td>SSH username used to log into the Asterisk server.</td>
+            </tr>
+            <tr>
+                <td><code>-ExcludeIPs</code></td>
+                <td>No</td>
+                <td>Optional array of IPv4 addresses (such as upstream PBX gateways or SIP trunks) to exclude from the output file.</td>
+            </tr>
+            <tr>
+                <td><code>-Append</code></td>
+                <td>No</td>
+                <td>Switch parameter. When specified, merges newly discovered IPs into an existing <code>voip-phone-ips.txt</code> instead of overwriting it.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Usage Examples</h2>
+    <pre># Standard extraction (overwrites voip-phone-ips.txt with current active phones)
+.\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "tedm"
+
+# Merge newly discovered phones into an existing voip-phone-ips.txt
+.\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "tedm" -Append
+
+# Exclude specific internal gateway or trunk IP addresses
+.\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "tedm" -ExcludeIPs "172.16.1.6","172.16.1.10"</pre>
+
+    <div class="note">
+        <strong>Workflow Tip:</strong> Run <code>Get-AsteriskPhoneIPs.ps1</code> first to populate <code>voip-phone-ips.txt</code>,
+        then immediately run <code>.\Find-VoIPPhones-Workgroup.ps1</code> to fingerprint and inventory every discovered endpoint.
+    </div>
+
+    <h2>Example Session &amp; Output</h2>
+    <pre>PS C:\scripts&gt; .\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "tedm"
+1. Connecting to tedm@phony.example.com via SSH...
+   (Enter your SSH password, then your 'su' root password when prompted)
+tedm@phony.example.com's password:
+===AST-BEGIN===
+Password:
+
+  Contact:  &lt;Aor/ContactUri..............................&gt; &lt;Hash....&gt; &lt;Status&gt; &lt;RTT(ms)..&gt;
+==========================================================================================
+
+  Contact:  5032313883P/sip:freepbx@172.16.1.6             00e853617d Avail        16.576
+  Contact:  5032355833P/sip:freepbx@172.16.1.6             00e853617d Avail        16.737
+  Contact:  801/sip:801@172.16.1.200:5060                  fed16370f4 Avail        15.222
+  Contact:  802/sip:802@172.16.1.200:5060                  d904a2e908 Avail        14.835
+  Contact:  805/sip:805@192.168.1.103:5060                 c92e4da6bc Avail        14.509
+  Contact:  806/sip:806@192.168.1.103:5060                 3c95cbd839 Avail        13.724
+  Contact:  820/sip:820@172.16.100.143:5060                bde4ad4357 Avail        43.496
+  Contact:  821/sip:821@172.16.100.131:5060                44124e93b5 Avail        61.282
+  Contact:  825/sip:825@172.16.100.141:5070;line=e4gz9d9q  eb9b3f9662 Avail        57.262
+  Contact:  827/sip:827@172.16.100.138:5078;transport=TCP  93237721e0 Avail        55.535
+  Contact:  827/sip:827@172.16.100.141:5070;line=a6tfahro  390ee7d10c Avail        60.548
+
+Objects found: 11
+
+---SECTION-SPLIT---
+Name                      Host                               Status           Description
+793                       192.168.1.162                      OK (7ms)
+794                       192.168.1.174                      OK (15ms)
+795                       192.168.1.171                      OK (10ms)
+807                       192.168.1.164                      OK (8ms)
+808                       192.168.1.164                      OK (8ms)
+809                                                          UNKNOWN
+822                       172.16.100.112                     OK (43ms)
+823                       172.16.100.223                     OK (64ms)
+826                       172.16.100.162                     OK (43ms)
+
+9 peers
+===AST-END===
+Connection to phony.example.com closed.
+
+2. Parsing chan_pjsip contacts...
+   [TRUNK] Skipping PJSIP trunk contact: 5032313883P (172.16.1.6)
+   [TRUNK] Skipping PJSIP trunk contact: 5032355833P (172.16.1.6)
+   [PJSIP] Ext 801 -&gt; 172.16.1.200
+   [PJSIP] Ext 802 -&gt; 172.16.1.200 (duplicate IP, already recorded)
+   [PJSIP] Ext 805 -&gt; 192.168.1.103
+   [PJSIP] Ext 806 -&gt; 192.168.1.103 (duplicate IP, already recorded)
+   [PJSIP] Ext 820 -&gt; 172.16.100.143
+   [PJSIP] Ext 821 -&gt; 172.16.100.131
+   [PJSIP] Ext 825 -&gt; 172.16.100.141
+   [PJSIP] Ext 827 -&gt; 172.16.100.138
+   [PJSIP] Ext 827 -&gt; 172.16.100.141 (duplicate IP, already recorded)
+
+3. Parsing chan_sip peers...
+   [SIP]   Ext 793 -&gt; 192.168.1.162
+   [SIP]   Ext 794 -&gt; 192.168.1.174
+   [SIP]   Ext 795 -&gt; 192.168.1.171
+   [SIP]   Ext 807 -&gt; 192.168.1.164
+   [SIP]   Ext 808 -&gt; 192.168.1.164 (duplicate IP, already recorded)
+   [SIP]   Ext 822 -&gt; 172.16.100.112
+   [SIP]   Ext 823 -&gt; 172.16.100.223
+   [SIP]   Ext 826 -&gt; 172.16.100.162
+
+--- Asterisk IP Extraction Complete ---
+Active PJSIP endpoints matched : 9
+Active chan_sip peers matched  : 8
+Unique phone IPs written       : 13
+Output file                    : C:\scripts\voip-phone-ips.txt</pre>
+
+<div style="font-size: 0.85em; color: #555; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 10px;">
+        <strong>Author:</strong> Created by Ted Mittelstaedt, and the free AI's on the Internet on 11/29/2026, during the "Hour of the Wolf" for my own amusement.<br><br>
+        
+        <strong>Copyright:</strong> &copy; 2026 Ted Mittelstaedt  
+        All rights reserved. This document and the associated script(s) is the intellectual property of Ted Mittelstaedt.  
+        Unauthorized reproduction, distribution, or modification without prior written consent is prohibited, except as expressly permitted under the license terms below.<br><br>
+        
+        <strong>License:</strong> This work is licensed under the Berkeley Software Distribution (BSD) 3-Clause License:<br><br>
+        <pre style="white-space: pre-wrap; background-color: #f9f9f9; color: #1e293b; border: 1px solid #ccc; padding: 10px; font-size: 0.85em;">
+BSD 3-Clause License
+
+Copyright (c) 2026, Ted Mittelstaedt
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    </pre>
+</div>
+
+
+</body>
+</html>
