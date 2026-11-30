@@ -142,51 +142,29 @@ Or run read-only without 3PCC login:
 
 ```text
 
-PS C:\\scripts> .\\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "\*\*\*\*\*\*\*\*"
-
-1\. Checking for IP list file: C:\\scripts\\voip-phone-ips.txt
-
+PS C:\scripts> .\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "********"
+1. Checking for IP list file: C:\scripts\voip-phone-ips.txt
 &#x20;  Loaded 13 valid phone IP(s) from voip-phone-ips.txt.
 
-
-
-2\. Add additional phone IPs (type 'no' or leave blank and press Enter to start scan):
-
+2. Add additional phone IPs (type 'no' or leave blank and press Enter to start scan):
 &#x20;  Enter phone IP address (or 'no' to continue):
 
+3. Scanning 13 Target IP(s) for VoIP Phones...
+&#x20;  [FOUND] 172.16.1.200 | N/A | Polycom | Model: SPIP\_550 | Ext: N/A | SN: N/A
+&#x20;  [FOUND] 192.168.1.103 | N/A | Polycom | Model: VVX\_311 | Ext: N/A | SN: N/A
+&#x20;  [FOUND] 172.16.100.143 | N/A | Grandstream | Model: HT801 | Ext: N/A | SN: N/A
+&#x20;  [FOUND] 172.16.100.131 | N/A | Polycom | Model: VVX\_201 | Ext: N/A | SN: N/A
+&#x20;  [FOUND] 172.16.100.141 | N/A | Snom | Model: Unknown | Ext: N/A | SN: N/A
+&#x20;  [FOUND] 172.16.100.138 | N/A | Cisco 3PCC / MPP | Model: CP-8845-3PCC | Ext: 827 | SN: PUC22128NX8
+&#x20;  [FOUND] 192.168.1.162 | SEP00CCFC99AFFC | Cisco Enterprise | Model: CP-8845 | Ext: 793 | SN: PUC202500JG
+&#x20;  [FOUND] 192.168.1.174 | SEP00A3D1E795F1 | Cisco Enterprise | Model: CP-7841 | Ext: 794 | SN: WZP21170K3W
+&#x20;  [FOUND] 192.168.1.171 | SEP2C542D0F1112 | Cisco Enterprise | Model: CP-8941 | Ext: 795 | SN: PXN16240M4S
+&#x20;  [FOUND] 192.168.1.164 | SEP08CC68E91B71 | Cisco Enterprise | Model: CP-9971 | Ext: 807 | SN: FCH1714A4QP
+&#x20;  [FOUND] 172.16.100.112 | SEPAC7E8AB7258E | Cisco Enterprise | Model: CP-8845 | Ext: 822 | SN: PUC193801BK
+&#x20;  [FOUND] 172.16.100.223 | SEP001F6C81328D | Cisco Enterprise | Model: CP-7961G | Ext: 823 | SN: FCH120891YL
+&#x20;  [FOUND] 172.16.100.162 | SEP00270DC48A76 | Cisco Enterprise | Model: CP-6941 | Ext: 826 | SN: PXN140517Y9
 
-
-3\. Scanning 13 Target IP(s) for VoIP Phones...
-
-&#x20;  \[FOUND] 172.16.1.200 | N/A | Polycom | Model: SPIP\_550 | Ext: N/A | SN: N/A
-
-&#x20;  \[FOUND] 192.168.1.103 | N/A | Polycom | Model: VVX\_311 | Ext: N/A | SN: N/A
-
-&#x20;  \[FOUND] 172.16.100.143 | N/A | Grandstream | Model: HT801 | Ext: N/A | SN: N/A
-
-&#x20;  \[FOUND] 172.16.100.131 | N/A | Polycom | Model: VVX\_201 | Ext: N/A | SN: N/A
-
-&#x20;  \[FOUND] 172.16.100.141 | N/A | Snom | Model: Unknown | Ext: N/A | SN: N/A
-
-&#x20;  \[FOUND] 172.16.100.138 | N/A | Cisco 3PCC / MPP | Model: CP-8845-3PCC | Ext: 827 | SN: PUC22128NX8
-
-&#x20;  \[FOUND] 192.168.1.162 | SEP00CCFC99AFFC | Cisco Enterprise | Model: CP-8845 | Ext: 793 | SN: PUC202500JG
-
-&#x20;  \[FOUND] 192.168.1.174 | SEP00A3D1E795F1 | Cisco Enterprise | Model: CP-7841 | Ext: 794 | SN: WZP21170K3W
-
-&#x20;  \[FOUND] 192.168.1.171 | SEP2C542D0F1112 | Cisco Enterprise | Model: CP-8941 | Ext: 795 | SN: PXN16240M4S
-
-&#x20;  \[FOUND] 192.168.1.164 | SEP08CC68E91B71 | Cisco Enterprise | Model: CP-9971 | Ext: 807 | SN: FCH1714A4QP
-
-&#x20;  \[FOUND] 172.16.100.112 | SEPAC7E8AB7258E | Cisco Enterprise | Model: CP-8845 | Ext: 822 | SN: PUC193801BK
-
-&#x20;  \[FOUND] 172.16.100.223 | SEP001F6C81328D | Cisco Enterprise | Model: CP-7961G | Ext: 823 | SN: FCH120891YL
-
-&#x20;  \[FOUND] 172.16.100.162 | SEP00270DC48A76 | Cisco Enterprise | Model: CP-6941 | Ext: 826 | SN: PXN140517Y9
-
-
-
-\--- Scan Complete ---
+--- Scan Complete ---
 
 Total Phones Found: 13
 
