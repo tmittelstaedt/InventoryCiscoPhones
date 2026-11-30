@@ -90,7 +90,7 @@ A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* work
 
 &#x20; ```powershell
 
-&#x20; .\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "://example.com" -SshUser "adminuser" -Append
+&#x20; .\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -Append
 
 &#x20; ```
 
@@ -98,7 +98,7 @@ A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* work
 
 &#x20; ```powershell
 
-&#x20; .\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "://example.com" -SshUser "adminuser" -ExcludeIPs "172.16.1.6","172.16.1.10"
+&#x20; .\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -ExcludeIPs "172.16.1.6","172.16.1.10"
 
 &#x20; ```
 
