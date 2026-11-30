@@ -40,35 +40,25 @@ A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* work
 
 | \*\*Snom\*\*<br>\*(e.g., snom 360)\* | Read-only HTTP `WWW-Authenticate` / HTML check + SIP `OPTIONS` (skips web login attempts to prevent 3-strike lockout). | Vendor, Model Number (when advertised via SIP) |
 
-
-
 \---
-
-
 
 \## Usage
 
-
-
 \### Step 1: Extract Active Phone IPs from FreePBX / Asterisk
-
-
 
 ```powershell
 
-.\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser"
+.\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser"
 
 ```
-
-
 
 \* Enter your SSH password, then your `su` root password when prompted.
 
 \* Use `-Append` to merge new IPs into an existing `voip-phone-ips.txt` instead of overwriting it:
 
-&#x20; ```powershell
+```powershell
 
-&#x20; .\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -Append
+.\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -Append
 
 &#x20; ```
 
