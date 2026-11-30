@@ -58,79 +58,65 @@ A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* work
 
 ```powershell
 
-.\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -Append
+.\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -Append
 
-&#x20; ```
+```
 
 \* Use `-ExcludeIPs` to exclude specific internal gateway or trunk IPs:
 
-&#x20; ```powershell
+```powershell
 
-&#x20; .\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -ExcludeIPs "172.16.1.6","172.16.1.10"
+.\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser" -ExcludeIPs "172.16.1.6","172.16.1.10"
 
-&#x20; ```
-
-
+```
 
 \### Step 2: Fingerprint \& Inventory Phones
-
-
 
 Run with Cisco 3PCC/MPP authentication enabled:
 
 ```powershell
 
-.\\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "Your3PCCAdminPassword"
+.\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "Your3PCCAdminPassword"
 
 ```
-
-
 
 Or run read-only without 3PCC login:
 
 ```powershell
 
-.\\Find-VoIPPhones-Workgroup.ps1
+.\Find-VoIPPhones-Workgroup.ps1
 
 ```
 
-
-
 > \*\*Tip:\*\* You can also create or edit `voip-phone-ips.txt` manually with one IPv4 address per line. Blank lines and `#` comments are ignored.
-
-
 
 \---
 
-
-
 \## Example Output
-
-
 
 ```text
 
 PS C:\scripts> .\Find-VoIPPhones-Workgroup.ps1 -MPPAdminPass "********"
 1. Checking for IP list file: C:\scripts\voip-phone-ips.txt
-  Loaded 13 valid phone IP(s) from voip-phone-ips.txt.
+ Loaded 13 valid phone IP(s) from voip-phone-ips.txt.
 
 2. Add additional phone IPs (type 'no' or leave blank and press Enter to start scan):
-  Enter phone IP address (or 'no' to continue):
+ Enter phone IP address (or 'no' to continue):
 
 3. Scanning 13 Target IP(s) for VoIP Phones...
-  [FOUND] 172.16.1.200 | N/A | Polycom | Model: SPIP_550 | Ext: N/A | SN: N/A
-  [FOUND] 192.168.1.103 | N/A | Polycom | Model: VVX_311 | Ext: N/A | SN: N/A
-  [FOUND] 172.16.100.143 | N/A | Grandstream | Model: HT801 | Ext: N/A | SN: N/A
-  [FOUND] 172.16.100.131 | N/A | Polycom | Model: VVX_201 | Ext: N/A | SN: N/A
-  [FOUND] 172.16.100.141 | N/A | Snom | Model: Unknown | Ext: N/A | SN: N/A
-  [FOUND] 172.16.100.138 | N/A | Cisco 3PCC / MPP | Model: CP-8845-3PCC | Ext: 827 | SN: PUC22128NX8
-  [FOUND] 192.168.1.162 | SEP00CCFC99AFFC | Cisco Enterprise | Model: CP-8845 | Ext: 793 | SN: PUC202500JG
-  [FOUND] 192.168.1.174 | SEP00A3D1E795F1 | Cisco Enterprise | Model: CP-7841 | Ext: 794 | SN: WZP21170K3W
-  [FOUND] 192.168.1.171 | SEP2C542D0F1112 | Cisco Enterprise | Model: CP-8941 | Ext: 795 | SN: PXN16240M4S
-  [FOUND] 192.168.1.164 | SEP08CC68E91B71 | Cisco Enterprise | Model: CP-9971 | Ext: 807 | SN: FCH1714A4QP
-  [FOUND] 172.16.100.112 | SEPAC7E8AB7258E | Cisco Enterprise | Model: CP-8845 | Ext: 822 | SN: PUC193801BK
-  [FOUND] 172.16.100.223 | SEP001F6C81328D | Cisco Enterprise | Model: CP-7961G | Ext: 823 | SN: FCH120891YL
-  [FOUND] 172.16.100.162 | SEP00270DC48A76 | Cisco Enterprise | Model: CP-6941 | Ext: 826 | SN: PXN140517Y9
+ [FOUND] 172.16.1.200 | N/A | Polycom | Model: SPIP_550 | Ext: N/A | SN: N/A
+ [FOUND] 192.168.1.103 | N/A | Polycom | Model: VVX_311 | Ext: N/A | SN: N/A
+ [FOUND] 172.16.100.143 | N/A | Grandstream | Model: HT801 | Ext: N/A | SN: N/A
+ [FOUND] 172.16.100.131 | N/A | Polycom | Model: VVX_201 | Ext: N/A | SN: N/A
+ [FOUND] 172.16.100.141 | N/A | Snom | Model: Unknown | Ext: N/A | SN: N/A
+ [FOUND] 172.16.100.138 | N/A | Cisco 3PCC / MPP | Model: CP-8845-3PCC | Ext: 827 | SN: PUC22128NX8
+ [FOUND] 192.168.1.162 | SEP00CCFC99AFFC | Cisco Enterprise | Model: CP-8845 | Ext: 793 | SN: PUC202500JG
+ [FOUND] 192.168.1.174 | SEP00A3D1E795F1 | Cisco Enterprise | Model: CP-7841 | Ext: 794 | SN: WZP21170K3W
+ [FOUND] 192.168.1.171 | SEP2C542D0F1112 | Cisco Enterprise | Model: CP-8941 | Ext: 795 | SN: PXN16240M4S
+ [FOUND] 192.168.1.164 | SEP08CC68E91B71 | Cisco Enterprise | Model: CP-9971 | Ext: 807 | SN: FCH1714A4QP
+ [FOUND] 172.16.100.112 | SEPAC7E8AB7258E | Cisco Enterprise | Model: CP-8845 | Ext: 822 | SN: PUC193801BK
+ [FOUND] 172.16.100.223 | SEP001F6C81328D | Cisco Enterprise | Model: CP-7961G | Ext: 823 | SN: FCH120891YL
+ [FOUND] 172.16.100.162 | SEP00270DC48A76 | Cisco Enterprise | Model: CP-6941 | Ext: 826 | SN: PXN140517Y9
 
 --- Scan Complete ---
 Total Phones Found: 13
