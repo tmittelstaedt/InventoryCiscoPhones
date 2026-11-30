@@ -1,52 +1,30 @@
 \# VoIP Phone Discovery Toolkit (PowerShell 5.1)
 
-
-
 A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* workgroup or domain environments that automatically harvests active VoIP phone IP addresses from a \*\*FreePBX / Asterisk\*\* server and inventories each endpoint across \*\*Cisco Enterprise\*\*, \*\*Cisco 3PCC / MPP\*\*, \*\*Polycom\*\*, \*\*Grandstream\*\*, and \*\*Snom\*\* hardware—without requiring Active Directory, RSAT, DHCP server modules, or third-party PowerShell SSH modules.
 
-
-
 \## Scripts Included
-
-
 
 1\. \*\*`Get-AsteriskPhoneIPs.ps1`\*\* — Connects via Windows built-in OpenSSH (`ssh.exe`) to a FreePBX / Asterisk Debian host, elevates via `su`, queries both `chan_pjsip` (`pjsip show contacts`) and `chan_sip` (`sip show peers`), filters out SIP trunks and offline/duplicate registrations, and writes unique IPv4 addresses to the `voip-phone-ips.txt` file on the Windows system.
 
 2\. \*\*`Find-VoIPPhones-Workgroup.ps1`\*\* — Reads `voip-phone-ips.txt`, optionally lets you add extra IPs interactively (saving them back to the file), and probes every IP over HTTP (`80`), HTTPS (`443`), and UDP SIP `OPTIONS` (`5060`) to output an inventory table.
 
-
-
 \---
-
-
 
 \## Requirements
 
-
-
 \* \*\*Operating System:\*\* Windows 11 Pro
-
 \* \*\*PowerShell Version:\*\* Windows PowerShell 5.1
-
 \* \*\*Windows Optional Feature:\*\* Built-in \*\*OpenSSH Client\*\* (`ssh.exe`, enabled by default on Windows 11)
-
 \* \*\*External PowerShell Modules:\*\* None
-
 \* \*\*Network Access:\*\*
 
-&#x20; \* TCP `22` (SSH) to your FreePBX / Asterisk server (when using `Get-AsteriskPhoneIPs.ps1`)
+\* TCP `22` (SSH) to your FreePBX / Asterisk server (when using `Get-AsteriskPhoneIPs.ps1`)
 
-&#x20; \* TCP `80` / `443` and/or UDP `5060` to target VoIP phones
-
-
+\* TCP `80` / `443` and/or UDP `5060` to target VoIP phones
 
 \---
 
-
-
 \## Supported Phone Families
-
-
 
 | Platform / Vendor | Detection \& Data Extraction Method | Fields Retrieved |
 
