@@ -78,7 +78,7 @@ A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* work
 
 ```powershell
 
-.\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "://example.com" -SshUser "adminuser"
+.\\Get-AsteriskPhoneIPs.ps1 -AsteriskHost "phony.example.com" -SshUser "adminuser"
 
 ```
 
