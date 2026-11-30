@@ -10,7 +10,7 @@ A lightweight, two-script PowerShell 5.1 toolkit for \*\*Windows 11 Pro\*\* work
 
 
 
-1\. \*\*`Get-AsteriskPhoneIPs.ps1`\*\* — Connects via Windows built-in OpenSSH (`ssh.exe`) to a FreePBX / Asterisk Debian host, elevates via `su`, queries both `chan\_pjsip` (`pjsip show contacts`) and `chan\_sip` (`sip show peers`), filters out SIP trunks and offline/duplicate registrations, and writes unique IPv4 addresses to the `voip-phone-ips.txt` file on the Windows system.
+1\. \*\*`Get-AsteriskPhoneIPs.ps1`\*\* — Connects via Windows built-in OpenSSH (`ssh.exe`) to a FreePBX / Asterisk Debian host, elevates via `su`, queries both `chan_pjsip` (`pjsip show contacts`) and `chan_sip` (`sip show peers`), filters out SIP trunks and offline/duplicate registrations, and writes unique IPv4 addresses to the `voip-phone-ips.txt` file on the Windows system.
 
 2\. \*\*`Find-VoIPPhones-Workgroup.ps1`\*\* — Reads `voip-phone-ips.txt`, optionally lets you add extra IPs interactively (saving them back to the file), and probes every IP over HTTP (`80`), HTTPS (`443`), and UDP SIP `OPTIONS` (`5060`) to output an inventory table.
 
